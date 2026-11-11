@@ -7,17 +7,42 @@ load_dotenv()
 def get_connection():
     return psycopg.connect(os.getenv("DATABASE_URL"))
 
-def search_drugs(dbConn, name):
+def search_drugs(dbCursor, name):
     sql = """
         SELECT drug_id, brand_name, generic_name
         FROM drugs
         WHERE brand_name ILIKE %s OR generic_name ILIKE %s
-        ORDER BY brand_name
+        ORDER BY brand_name ASC
         LIMIT 10
     """
-    dbCursor = dbConn.cursor()
-    try:
-        dbCursor.execute(sql, ("%" + name + "%", "%" + name + "%"))
-        return dbCursor.fetchall()
-    finally:
-        dbCursor.close()
+    pattern = "%" + name + "%"
+    dbCursor.execute(sql, (pattern, pattern))
+    rows = dbCursor.fetchall()
+    return rows
+
+def delete_drug(dbCursor, set_id):
+    sql = """
+        DELETE FROM drugs
+        WHERE set_id = %s
+    """
+    dbCursor.execute(sql, (set_id,))
+
+def insert_drug(dbCursor, brand_name, generic_name, set_id):
+    sql = """
+        INSERT INTO drugs (brand_name, generic_name, set_id)
+        VALUES (%s, %s, %s)
+        RETURNING drug_id
+    """
+    dbCursor.execute(sql, (brand_name, generic_name, set_id))
+    row = dbCursor.fetchone()
+    return row[0]
+
+def insert_section(dbCursor, drug_id, section_name, section_text):
+    sql = """
+        INSERT INTO label_sections (drug_id, section_name, section_text)
+        VALUES (%s, %s, %s)
+        RETURNING section_id
+    """
+    dbCursor.execute(sql, (drug_id, section_name, section_text))
+    row = dbCursor.fetchone()
+    return row[0]

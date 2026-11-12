@@ -1,0 +1,77 @@
+# exact openfda brand names, some are all caps
+
+# over the counter
+Advil
+Motrin IB
+Aleve
+Tylenol Extra Strength
+Excedrin Migraine
+Benadryl
+Claritin
+Zyrtec
+Allegra Allergy
+FLONASE ALLERGY RELIEF
+Mucinex
+Prilosec
+Pepcid
+NEXIUM
+Imodium A-D
+Plan B One-Step
+
+# weight loss and diabetes
+Ozempic
+WEGOVY
+RYBELSUS
+Mounjaro
+Zepbound
+Trulicity
+Jardiance
+FARXIGA
+JANUVIA
+Lantus
+
+# testosterone
+Depo-Testosterone
+
+# heart and blood
+Lipitor
+Crestor
+ZOCOR
+Norvasc
+ELIQUIS
+Xarelto
+Plavix
+Lasix
+
+# mental health and sleep
+Lexapro
+Zoloft
+Prozac
+WELLBUTRIN XL
+ABILIFY
+SEROQUEL
+Xanax
+Ambien
+
+# adhd
+Adderall
+Ritalin
+CONCERTA
+Vyvanse
+
+# nerve pain
+Lyrica
+Neurontin
+
+# other common ones
+Synthroid
+SINGULAIR
+VENTOLIN HFA
+Humira
+KEYTRUDA
+VALTREX
+Tamiflu
+Paxlovid
+Viagra
+Cialis
+Absorica

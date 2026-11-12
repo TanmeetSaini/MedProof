@@ -1,4 +1,5 @@
-from database.db import delete_drug, insert_drug, insert_section
+from database.db import delete_drug, insert_chunk, insert_drug, insert_section
+from services.chunker import chunk_text
 
 SECTIONS = [
     "boxed_warning",
@@ -26,7 +27,7 @@ SECTIONS = [
     "clinical_studies",
 ]
 
-def load_drug(dbConn, fda, brand_name):
+def load_drug(dbConn, fda, embedder, brand_name):
     label = fda.get_label(brand_name)
     set_id = label["set_id"]
     generic_name = label["openfda"]["generic_name"][0]
@@ -35,13 +36,16 @@ def load_drug(dbConn, fda, brand_name):
     try:
         delete_drug(dbCursor, set_id)
         drug_id = insert_drug(dbCursor, brand_name, generic_name, set_id)
-        sections_saved = 0
+        chunks_saved = 0
         for section_name in SECTIONS:
             if section_name not in label:
                 continue
             section_text = "\n".join(label[section_name])
-            insert_section(dbCursor, drug_id, section_name, section_text)
-            sections_saved = sections_saved + 1
+            section_id = insert_section(dbCursor, drug_id, section_name, section_text)
+            for chunk in chunk_text(section_text):
+                embedding = embedder.embed(chunk)
+                insert_chunk(dbCursor, section_id, chunk, embedding)
+                chunks_saved = chunks_saved + 1
 
         dbConn.commit()
     except Exception:
@@ -50,4 +54,4 @@ def load_drug(dbConn, fda, brand_name):
     finally:
         dbCursor.close()
 
-    return sections_saved
+    return chunks_saved

@@ -46,3 +46,10 @@ def insert_section(dbCursor, drug_id, section_name, section_text):
     dbCursor.execute(sql, (drug_id, section_name, section_text))
     row = dbCursor.fetchone()
     return row[0]
+
+def insert_chunk(dbCursor, section_id, chunk_text, embedding):
+    sql = """
+        INSERT INTO chunks (section_id, chunk_text, embedding)
+        VALUES (%s, %s, %s::vector)
+    """
+    dbCursor.execute(sql, (section_id, chunk_text, embedding))

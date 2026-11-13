@@ -53,3 +53,20 @@ def insert_chunk(dbCursor, section_id, chunk_text, embedding):
         VALUES (%s, %s, %s::vector)
     """
     dbCursor.execute(sql, (section_id, chunk_text, embedding))
+
+def search_chunks(dbCursor, drug_id, embedding, limit=5):
+    sql = """
+        SELECT chunks.chunk_id,
+               label_sections.section_name,
+               chunks.chunk_text,
+               1 - (chunks.embedding <=> %s::vector) AS similarity
+        FROM chunks
+        INNER JOIN label_sections
+        ON chunks.section_id = label_sections.section_id
+        WHERE label_sections.drug_id = %s
+        ORDER BY chunks.embedding <=> %s::vector
+        LIMIT %s
+    """
+    dbCursor.execute(sql, (embedding, drug_id, embedding, limit))
+    rows = dbCursor.fetchall()
+    return rows

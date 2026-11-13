@@ -34,6 +34,10 @@ def build_prompt(claim, chunks):
     prompt = prompt + '{"verdict": "...", "chunk_id": 123, "quote": "...", "explanation": "..."}'
     return prompt
 
+def clean_text(text):
+    words = text.split()
+    return " ".join(words)
+
 def check_claim(claim, chunks, llm):
     if len(chunks) == 0:
         return not_enough_result("No label text found for this drug.")
@@ -48,7 +52,24 @@ def check_claim(claim, chunks, llm):
         result = json.loads(answer)
     except json.JSONDecodeError:
         return not_enough_result("Could not read the model's answer.")
-    if result.get("verdict") not in VERDICTS:
+
+    verdict = result.get("verdict")
+    if verdict not in VERDICTS:
         return not_enough_result("The model gave an unknown verdict.")
+    
+    if verdict == NOT_ENOUGH:
+        return result
+
+    cited_text = None
+    for chunk in chunks:
+        if chunk[0] == result.get("chunk_id"):
+            cited_text = chunk[2]
+
+    if cited_text is None:
+        return not_enough_result("The model cited a chunk it was not given.")
+
+    quote = result.get("quote")
+    if quote is None or clean_text(quote) not in clean_text(cited_text):
+        return not_enough_result("The quote was not found in the label.")
 
     return result

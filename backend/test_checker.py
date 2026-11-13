@@ -34,3 +34,9 @@ def test_unknown_verdict():
     llm = FakeLLMProvider(answer='{"verdict": "Maybe"}')
     result = check_claim("Ozempic in pregnancy", GOOD_CHUNKS, llm)
     assert result["verdict"] == NOT_ENOUGH
+
+def test_made_up_quote():
+    answer = '{"verdict": "Supported by label", "chunk_id": 1, "quote": "safe for all pregnant women", "explanation": "x"}'
+    llm = FakeLLMProvider(answer=answer)
+    result = check_claim("Ozempic in pregnancy", GOOD_CHUNKS, llm)
+    assert result["verdict"] == NOT_ENOUGH

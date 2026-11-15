@@ -1,7 +1,8 @@
+import time
 from functools import lru_cache
 from fastapi import Depends, FastAPI
 from pydantic import BaseModel
-from database.db import get_connection, search_chunks, search_drugs
+from database.db import get_connection, insert_claim_check, search_chunks, search_drugs
 from providers.embeddings import EmbeddingProvider, FastEmbedProvider
 from providers.llm import GroqProvider, LLMProvider
 from services.checker import check_claim
@@ -45,8 +46,24 @@ def check(
     embedder: EmbeddingProvider = Depends(get_embedder),
     conn=Depends(get_db),
 ):
+    start = time.perf_counter()
     embedding = embedder.embed(request.claim)
     chunks = search_chunks(conn.cursor(), request.drug_id, embedding)
     result = check_claim(request.claim, chunks, llm)
+    response_time_ms = int((time.perf_counter() - start) * 1000)
+
+    insert_claim_check(
+        conn.cursor(),
+        request.drug_id,
+        request.claim,
+        result["verdict"],
+        result.get("chunk_id"),
+        result.get("quote"),
+        result.get("explanation", ""),
+        response_time_ms,
+    )
+    conn.commit()
+
     result["claim"] = request.claim
+    result["response_time_ms"] = response_time_ms
     return result

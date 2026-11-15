@@ -26,3 +26,19 @@ CREATE TABLE chunks (
     PRIMARY KEY (chunk_id),
     FOREIGN KEY (section_id) REFERENCES label_sections (section_id) ON DELETE CASCADE
 );
+
+CREATE TABLE claim_checks (
+    check_id SERIAL,
+    drug_id INT,
+    claim_text TEXT NOT NULL,
+    verdict TEXT NOT NULL,
+    chunk_id INT,
+    quote TEXT,
+    explanation TEXT NOT NULL,
+    response_time_ms INT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (check_id),
+    FOREIGN KEY (drug_id) REFERENCES drugs (drug_id) ON DELETE SET NULL,
+    FOREIGN KEY (chunk_id) REFERENCES chunks (chunk_id) ON DELETE SET NULL,
+    CHECK (verdict IN ('Supported by label', 'Contradicted by label', 'Not enough label evidence'))
+);

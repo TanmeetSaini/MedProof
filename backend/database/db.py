@@ -70,3 +70,13 @@ def search_chunks(dbCursor, drug_id, embedding, limit=5):
     dbCursor.execute(sql, (embedding, drug_id, embedding, limit))
     rows = dbCursor.fetchall()
     return rows
+
+def insert_claim_check(dbCursor, drug_id, claim_text, verdict, chunk_id, quote, explanation, response_time_ms):
+    sql = """
+        INSERT INTO claim_checks (drug_id, claim_text, verdict, chunk_id, quote, explanation, response_time_ms)
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
+        RETURNING check_id
+    """
+    dbCursor.execute(sql, (drug_id, claim_text, verdict, chunk_id, quote, explanation, response_time_ms))
+    row = dbCursor.fetchone()
+    return row[0]

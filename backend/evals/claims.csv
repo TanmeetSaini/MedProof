@@ -1,101 +1,126 @@
-drug,claim,expected_verdict,expected_sections,split
-Advil,Advil temporarily relieves toothache pain,Supported by label,indications_and_usage,tune
-Advil,Advil can cause severe stomach bleeding,Supported by label,warnings,test
-Advil,Advil should be taken with food or milk if it upsets your stomach,Supported by label,when_using,tune
-Tylenol Extra Strength,Taking more than 4000 mg of acetaminophen in 24 hours can cause severe liver damage,Supported by label,warnings,test
-Tylenol Extra Strength,Tylenol Extra Strength contains 500 mg of acetaminophen per caplet,Supported by label,active_ingredient,tune
-Claritin,Claritin relieves sneezing from hay fever,Supported by label,indications_and_usage,test
-Benadryl,Benadryl can cause marked drowsiness,Supported by label,when_using|warnings,tune
-Benadryl,You should avoid alcohol while taking Benadryl,Supported by label,when_using|warnings,test
-Plan B One-Step,Plan B should be taken within 72 hours after unprotected sex,Supported by label,dosage_and_administration,tune
-Plan B One-Step,Plan B does not protect against HIV or other STDs,Supported by label,warnings,test
-Ozempic,Ozempic can cause pancreatitis,Supported by label,warnings_and_cautions,tune
-Ozempic,Ozempic is used to improve blood sugar control in adults with type 2 diabetes,Supported by label,indications_and_usage,test
-Ozempic,Ozempic pens should never be shared between patients,Supported by label,warnings_and_cautions,tune
-WEGOVY,Wegovy is used to reduce body weight in adults with obesity,Supported by label,indications_and_usage,test
-Mounjaro,Mounjaro caused thyroid C-cell tumors in rats,Supported by label,boxed_warning,tune
-Zepbound,Zepbound is approved to treat obstructive sleep apnea in adults with obesity,Supported by label,indications_and_usage,test
-Depo-Testosterone,Testosterone products have been linked to blood clots in the legs,Supported by label,warnings,tune
-Lipitor,Lipitor should be stopped when pregnancy is recognized,Supported by label,pregnancy,test
-ELIQUIS,Eliquis reduces the risk of stroke in patients with nonvalvular atrial fibrillation,Supported by label,indications_and_usage,tune
-ELIQUIS,Stopping Eliquis early increases the risk of blood clots,Supported by label,boxed_warning,test
-Zoloft,Zoloft is used to treat PTSD,Supported by label,indications_and_usage,tune
-Zoloft,Antidepressants like Zoloft can increase suicidal thoughts in young people,Supported by label,boxed_warning,test
-Adderall,Adderall has a high potential for abuse and addiction,Supported by label,boxed_warning,tune
-Adderall,Adderall is used to treat narcolepsy,Supported by label,indications_and_usage,test
-Xanax,Taking Xanax with opioids can cause severe breathing problems and death,Supported by label,boxed_warning,tune
-Ambien,Ambien can cause sleep-driving,Supported by label,boxed_warning,test
-Viagra,You should get emergency help if an erection lasts more than 4 hours on Viagra,Supported by label,warnings_and_cautions,tune
-Absorica,Absorica can cause life-threatening birth defects,Supported by label,boxed_warning|contraindications,test
-Tamiflu,Tamiflu can be used to prevent the flu in people 1 year and older,Supported by label,indications_and_usage,tune
-Pepcid,Common side effects of Pepcid include headache and dizziness,Supported by label,adverse_reactions,test
-Advil,Adults can take up to 10 Advil capsules in 24 hours without a doctor,Contradicted by label,dosage_and_administration,tune
-Advil,Ibuprofen is safe to use at any point in pregnancy,Contradicted by label,pregnancy_or_breast_feeding,test
-Advil,Advil can be given to children under 12 without asking a doctor,Contradicted by label,dosage_and_administration,tune
-Tylenol Extra Strength,It is fine to take Tylenol Extra Strength with other acetaminophen products,Contradicted by label,do_not_use|warnings,test
-Tylenol Extra Strength,You can use Tylenol Extra Strength for pain for 30 days without a doctor,Contradicted by label,dosage_and_administration|stop_use,tune
-Claritin,Adults can take 3 Claritin tablets a day,Contradicted by label,dosage_and_administration,test
-Benadryl,Benadryl can be used to make a child sleepy,Contradicted by label,do_not_use|warnings,tune
-Benadryl,Benadryl is safe for children under 6 years old,Contradicted by label,dosage_and_administration,test
-Plan B One-Step,Plan B can be used as regular birth control,Contradicted by label,do_not_use|warnings,tune
-Plan B One-Step,Plan B will end a pregnancy that has already started,Contradicted by label,do_not_use|warnings,test
-Ozempic,Ozempic has no known risks during pregnancy,Contradicted by label,pregnancy,tune
-Ozempic,Ozempic is safe for people with a family history of medullary thyroid carcinoma,Contradicted by label,contraindications|boxed_warning,test
-Pepcid,Pepcid has no drug interactions,Contradicted by label,drug_interactions,tune
-WEGOVY,Wegovy can only be used by adults and not by teenagers,Contradicted by label,indications_and_usage,test
-Mounjaro,Mounjaro is only approved for adults,Contradicted by label,indications_and_usage,tune
-Zepbound,Zepbound is safe for people with MEN 2,Contradicted by label,contraindications|boxed_warning,test
-Depo-Testosterone,Depo-Testosterone is safe for women who are pregnant,Contradicted by label,contraindications,tune
-Depo-Testosterone,Depo-Testosterone is safe for men with prostate cancer,Contradicted by label,contraindications,test
-Lipitor,Lipitor is safe for people with acute liver failure,Contradicted by label,contraindications,tune
-ELIQUIS,Eliquis can be used by patients with active pathological bleeding,Contradicted by label,contraindications,test
-Zoloft,Zoloft can be taken together with MAOIs,Contradicted by label,contraindications,tune
-Zoloft,Zoloft can be taken with pimozide,Contradicted by label,contraindications,test
-Adderall,Adderall can be taken while using MAOIs,Contradicted by label,contraindications,tune
-Xanax,Xanax has no risk of addiction,Contradicted by label,boxed_warning,test
-Xanax,Xanax can be safely combined with ketoconazole,Contradicted by label,contraindications,tune
-Ambien,Ambien has no risk of sleep-walking,Contradicted by label,boxed_warning,test
-Viagra,Viagra is safe to take with nitrates,Contradicted by label,contraindications,tune
-Synthroid,Synthroid should be used for weight loss,Contradicted by label,boxed_warning,test
-Absorica,Absorica is safe to take during pregnancy,Contradicted by label,boxed_warning|contraindications,tune
-Tamiflu,Tamiflu replaces the yearly flu vaccine,Contradicted by label,indications_and_usage,test
-Advil,Advil tastes like cherry,Not enough label evidence,,tune
-Advil,Advil was invented in the 1980s,Not enough label evidence,,test
-Tylenol Extra Strength,Tylenol is more popular than Advil,Not enough label evidence,,tune
-Claritin,Claritin improves your memory,Not enough label evidence,,test
-Benadryl,Benadryl helps you lose weight,Not enough label evidence,,tune
-Pepcid,Pepcid cures hangovers,Not enough label evidence,,test
-Ozempic,Ozempic makes you better at chess,Not enough label evidence,,tune
-Ozempic,Ozempic is cheaper than Wegovy,Not enough label evidence,,test
-WEGOVY,Wegovy is popular with celebrities,Not enough label evidence,,tune
-Mounjaro,Mounjaro is made in Indiana,Not enough label evidence,,test
-Zepbound,Zepbound is covered by most insurance plans,Not enough label evidence,,tune
-Lipitor,Lipitor works better than Crestor,Not enough label evidence,,test
-Zoloft,Zoloft makes you more creative,Not enough label evidence,,tune
-Adderall,Adderall is the most prescribed ADHD medicine,Not enough label evidence,,test
-Xanax,Xanax was first sold in 1981,Not enough label evidence,,tune
-Viagra,Viagra was originally developed for heart disease,Not enough label evidence,,test
-Synthroid,Synthroid is the oldest thyroid medicine,Not enough label evidence,,tune
-ELIQUIS,Eliquis is cheaper than warfarin,Not enough label evidence,,test
-Depo-Testosterone,Depo-Testosterone improves your golf swing,Not enough label evidence,,tune
-Plan B One-Step,Plan B costs about 50 dollars,Not enough label evidence,,test
-Aleve,Aleve can raise your risk of heart attack or stroke if you take more than directed,Supported by label,when_using|warnings,test
-Mucinex,Mucinex helps loosen mucus to make coughs more productive,Supported by label,indications_and_usage,test
-Paxlovid,Paxlovid should be started within 5 days of COVID symptoms,Supported by label,dosage_and_administration,test
-Humira,Humira users are at higher risk of serious infections,Supported by label,boxed_warning,test
-Cialis,Cialis also treats symptoms of an enlarged prostate (BPH),Supported by label,indications_and_usage,test
-Vyvanse,Vyvanse is approved for binge eating disorder in adults,Supported by label,indications_and_usage,test
-SINGULAIR,Singulair has been linked to serious mood changes like depression and suicidal thoughts,Supported by label,boxed_warning,test
-Lexapro,Lexapro treats anxiety in kids as young as 7,Supported by label,indications_and_usage,test
-Mucinex,Mucinex is great for kids of all ages,Contradicted by label,do_not_use|dosage_and_administration|warnings,test
-Zyrtec,You can take 2 Zyrtec tablets a day for stronger relief,Contradicted by label,dosage_and_administration,test
-Aleve,Take up to 6 Aleve caplets a day for tough pain,Contradicted by label,dosage_and_administration,test
-Cialis,Cialis is totally safe with nitrate heart medicines,Contradicted by label,contraindications,test
-Lexapro,Lexapro can be started right after stopping an MAOI,Contradicted by label,contraindications,test
-SEROQUEL,Seroquel is approved to treat dementia-related psychosis in elderly patients,Contradicted by label,boxed_warning,test
-Paxlovid,Paxlovid has no serious drug interactions,Contradicted by label,boxed_warning,test
-Crestor,Crestor is the number one statin doctors recommend,Not enough label evidence,,test
-Humira,Humira is the best-selling drug in the world,Not enough label evidence,,test
-Jardiance,Jardiance comes in a mint flavor,Not enough label evidence,,test
-Lasix,Lasix was discovered in Germany,Not enough label evidence,,test
-VALTREX,Valtrex is cheaper than generic acyclovir,Not enough label evidence,,test
+drug,claim,expected_verdict,expected_sections,split,source_url
+Advil,Advil temporarily relieves toothache pain,Supported by label,indications_and_usage,tune,
+Advil,Advil can cause severe stomach bleeding,Supported by label,warnings,test,
+Advil,Advil should be taken with food or milk if it upsets your stomach,Supported by label,when_using,tune,
+Tylenol Extra Strength,Taking more than 4000 mg of acetaminophen in 24 hours can cause severe liver damage,Supported by label,warnings,test,
+Tylenol Extra Strength,Tylenol Extra Strength contains 500 mg of acetaminophen per caplet,Supported by label,active_ingredient,tune,
+Claritin,Claritin relieves sneezing from hay fever,Supported by label,indications_and_usage,test,
+Benadryl,Benadryl can cause marked drowsiness,Supported by label,when_using|warnings,tune,
+Benadryl,You should avoid alcohol while taking Benadryl,Supported by label,when_using|warnings,test,
+Plan B One-Step,Plan B should be taken within 72 hours after unprotected sex,Supported by label,dosage_and_administration,tune,
+Plan B One-Step,Plan B does not protect against HIV or other STDs,Supported by label,warnings,test,
+Ozempic,Ozempic can cause pancreatitis,Supported by label,warnings_and_cautions,tune,
+Ozempic,Ozempic is used to improve blood sugar control in adults with type 2 diabetes,Supported by label,indications_and_usage,test,
+Ozempic,Ozempic pens should never be shared between patients,Supported by label,warnings_and_cautions,tune,
+WEGOVY,Wegovy is used to reduce body weight in adults with obesity,Supported by label,indications_and_usage,test,
+Mounjaro,Mounjaro caused thyroid C-cell tumors in rats,Supported by label,boxed_warning,tune,
+Zepbound,Zepbound is approved to treat obstructive sleep apnea in adults with obesity,Supported by label,indications_and_usage,test,
+Depo-Testosterone,Testosterone products have been linked to blood clots in the legs,Supported by label,warnings,tune,
+Lipitor,Lipitor should be stopped when pregnancy is recognized,Supported by label,pregnancy,test,
+ELIQUIS,Eliquis reduces the risk of stroke in patients with nonvalvular atrial fibrillation,Supported by label,indications_and_usage,tune,
+ELIQUIS,Stopping Eliquis early increases the risk of blood clots,Supported by label,boxed_warning,test,
+Zoloft,Zoloft is used to treat PTSD,Supported by label,indications_and_usage,tune,
+Zoloft,Antidepressants like Zoloft can increase suicidal thoughts in young people,Supported by label,boxed_warning,test,
+Adderall,Adderall has a high potential for abuse and addiction,Supported by label,boxed_warning,tune,
+Adderall,Adderall is used to treat narcolepsy,Supported by label,indications_and_usage,test,
+Xanax,Taking Xanax with opioids can cause severe breathing problems and death,Supported by label,boxed_warning,tune,
+Ambien,Ambien can cause sleep-driving,Supported by label,boxed_warning,test,
+Viagra,You should get emergency help if an erection lasts more than 4 hours on Viagra,Supported by label,warnings_and_cautions,tune,
+Absorica,Absorica can cause life-threatening birth defects,Supported by label,boxed_warning|contraindications,test,
+Tamiflu,Tamiflu can be used to prevent the flu in people 1 year and older,Supported by label,indications_and_usage,tune,
+Pepcid,Common side effects of Pepcid include headache and dizziness,Supported by label,adverse_reactions,test,
+Advil,Adults can take up to 10 Advil capsules in 24 hours without a doctor,Contradicted by label,dosage_and_administration,tune,
+Advil,Ibuprofen is safe to use at any point in pregnancy,Contradicted by label,pregnancy_or_breast_feeding,test,
+Advil,Advil can be given to children under 12 without asking a doctor,Contradicted by label,dosage_and_administration,tune,
+Tylenol Extra Strength,It is fine to take Tylenol Extra Strength with other acetaminophen products,Contradicted by label,do_not_use|warnings,test,
+Tylenol Extra Strength,You can use Tylenol Extra Strength for pain for 30 days without a doctor,Contradicted by label,dosage_and_administration|stop_use,tune,
+Claritin,Adults can take 3 Claritin tablets a day,Contradicted by label,dosage_and_administration,test,
+Benadryl,Benadryl can be used to make a child sleepy,Contradicted by label,do_not_use|warnings,tune,
+Benadryl,Benadryl is safe for children under 6 years old,Contradicted by label,dosage_and_administration,test,
+Plan B One-Step,Plan B can be used as regular birth control,Contradicted by label,do_not_use|warnings,tune,
+Plan B One-Step,Plan B will end a pregnancy that has already started,Contradicted by label,do_not_use|warnings,test,
+Ozempic,Ozempic has no known risks during pregnancy,Contradicted by label,pregnancy,tune,
+Ozempic,Ozempic is safe for people with a family history of medullary thyroid carcinoma,Contradicted by label,contraindications|boxed_warning,test,
+Pepcid,Pepcid has no drug interactions,Contradicted by label,drug_interactions,tune,
+WEGOVY,Wegovy can only be used by adults and not by teenagers,Contradicted by label,indications_and_usage,test,
+Mounjaro,Mounjaro is only approved for adults,Contradicted by label,indications_and_usage,tune,
+Zepbound,Zepbound is safe for people with MEN 2,Contradicted by label,contraindications|boxed_warning,test,
+Depo-Testosterone,Depo-Testosterone is safe for women who are pregnant,Contradicted by label,contraindications,tune,
+Depo-Testosterone,Depo-Testosterone is safe for men with prostate cancer,Contradicted by label,contraindications,test,
+Lipitor,Lipitor is safe for people with acute liver failure,Contradicted by label,contraindications,tune,
+ELIQUIS,Eliquis can be used by patients with active pathological bleeding,Contradicted by label,contraindications,test,
+Zoloft,Zoloft can be taken together with MAOIs,Contradicted by label,contraindications,tune,
+Zoloft,Zoloft can be taken with pimozide,Contradicted by label,contraindications,test,
+Adderall,Adderall can be taken while using MAOIs,Contradicted by label,contraindications,tune,
+Xanax,Xanax has no risk of addiction,Contradicted by label,boxed_warning,test,
+Xanax,Xanax can be safely combined with ketoconazole,Contradicted by label,contraindications,tune,
+Ambien,Ambien has no risk of sleep-walking,Contradicted by label,boxed_warning,test,
+Viagra,Viagra is safe to take with nitrates,Contradicted by label,contraindications,tune,
+Synthroid,Synthroid should be used for weight loss,Contradicted by label,boxed_warning,test,
+Absorica,Absorica is safe to take during pregnancy,Contradicted by label,boxed_warning|contraindications,tune,
+Tamiflu,Tamiflu replaces the yearly flu vaccine,Contradicted by label,indications_and_usage,test,
+Advil,Advil tastes like cherry,Not enough label evidence,,tune,
+Advil,Advil was invented in the 1980s,Not enough label evidence,,test,
+Tylenol Extra Strength,Tylenol is more popular than Advil,Not enough label evidence,,tune,
+Claritin,Claritin improves your memory,Not enough label evidence,,test,
+Benadryl,Benadryl helps you lose weight,Not enough label evidence,,tune,
+Pepcid,Pepcid cures hangovers,Not enough label evidence,,test,
+Ozempic,Ozempic makes you better at chess,Not enough label evidence,,tune,
+Ozempic,Ozempic is cheaper than Wegovy,Not enough label evidence,,test,
+WEGOVY,Wegovy is popular with celebrities,Not enough label evidence,,tune,
+Mounjaro,Mounjaro is made in Indiana,Not enough label evidence,,test,
+Zepbound,Zepbound is covered by most insurance plans,Not enough label evidence,,tune,
+Lipitor,Lipitor works better than Crestor,Not enough label evidence,,test,
+Zoloft,Zoloft makes you more creative,Not enough label evidence,,tune,
+Adderall,Adderall is the most prescribed ADHD medicine,Not enough label evidence,,test,
+Xanax,Xanax was first sold in 1981,Not enough label evidence,,tune,
+Viagra,Viagra was originally developed for heart disease,Not enough label evidence,,test,
+Synthroid,Synthroid is the oldest thyroid medicine,Not enough label evidence,,tune,
+ELIQUIS,Eliquis is cheaper than warfarin,Not enough label evidence,,test,
+Depo-Testosterone,Depo-Testosterone improves your golf swing,Not enough label evidence,,tune,
+Plan B One-Step,Plan B costs about 50 dollars,Not enough label evidence,,test,
+Aleve,Aleve can raise your risk of heart attack or stroke if you take more than directed,Supported by label,when_using|warnings,test,
+Mucinex,Mucinex helps loosen mucus to make coughs more productive,Supported by label,indications_and_usage,test,
+Paxlovid,Paxlovid should be started within 5 days of COVID symptoms,Supported by label,dosage_and_administration,test,
+Humira,Humira users are at higher risk of serious infections,Supported by label,boxed_warning,test,
+Cialis,Cialis also treats symptoms of an enlarged prostate (BPH),Supported by label,indications_and_usage,test,
+Vyvanse,Vyvanse is approved for binge eating disorder in adults,Supported by label,indications_and_usage,test,
+SINGULAIR,Singulair has been linked to serious mood changes like depression and suicidal thoughts,Supported by label,boxed_warning,test,
+Lexapro,Lexapro treats anxiety in kids as young as 7,Supported by label,indications_and_usage,test,
+Mucinex,Mucinex is great for kids of all ages,Contradicted by label,do_not_use|dosage_and_administration|warnings,test,
+Zyrtec,You can take 2 Zyrtec tablets a day for stronger relief,Contradicted by label,dosage_and_administration,test,
+Aleve,Take up to 6 Aleve caplets a day for tough pain,Contradicted by label,dosage_and_administration,test,
+Cialis,Cialis is totally safe with nitrate heart medicines,Contradicted by label,contraindications,test,
+Lexapro,Lexapro can be started right after stopping an MAOI,Contradicted by label,contraindications,test,
+SEROQUEL,Seroquel is approved to treat dementia-related psychosis in elderly patients,Contradicted by label,boxed_warning,test,
+Paxlovid,Paxlovid has no serious drug interactions,Contradicted by label,boxed_warning,test,
+Crestor,Crestor is the number one statin doctors recommend,Not enough label evidence,,test,
+Humira,Humira is the best-selling drug in the world,Not enough label evidence,,test,
+Jardiance,Jardiance comes in a mint flavor,Not enough label evidence,,test,
+Lasix,Lasix was discovered in Germany,Not enough label evidence,,test,
+VALTREX,Valtrex is cheaper than generic acyclovir,Not enough label evidence,,test,
+Aleve,Each Aleve pill has the strength to last 12 hours,Supported by label,dosage_and_administration,real,https://www.aleve.com/frequently-asked-questions-faq
+WEGOVY,"Wegovy has been shown to help lower the risk of another major cardiovascular event such as heart attack, stroke, or death",Supported by label,indications_and_usage,real,https://heart.wegovy.com/
+WEGOVY,Wegovy can help adults with obesity lose weight and keep the weight off,Supported by label,indications_and_usage,real,https://heart.wegovy.com/
+Mucinex,Mucinex gives 12 hour chest congestion relief,Supported by label,dosage_and_administration,real,https://shop.lowesfoods.com/products/mucinex-12-hr-chest-congestion-relief-guaifenesin-1200-mg-tablets-14-count/52728
+Cialis,You can take Cialis anytime and have up to 36 hours to respond to your partner,Supported by label,dosage_and_administration|clinical_studies,real,https://www.bloomberg.com/news/articles/2003-10-26/is-viagra-vulnerable
+Tamiflu,Tamiflu can cause hallucinations in children,Supported by label,warnings_and_cautions|adverse_reactions,real,https://www.wxyz.com/news/parents-warn-their-children-are-having-hallucinations-threatening-suicide-while-taking-tamiflu
+SINGULAIR,Singulair has been linked to suicidal thoughts and depression in children,Supported by label,boxed_warning|warnings_and_cautions,real,https://www.thenewdaily.com.au/life/health/2016/09/05/asthma-depression-children
+Lipitor,Lipitor has been linked to memory loss and confusion,Supported by label,adverse_reactions,real,https://www.cbsnews.com/texas/news/fda-adds-new-safety-information-to-statin-drugs
+Paxlovid,Paxlovid can leave a bitter metallic taste in your mouth,Supported by label,adverse_reactions,real,https://www.phillyvoice.com/paxlovid-mouth-metal-aftertaste-remedies-covid-19/
+Plan B One-Step,Plan B helps prevent pregnancy when taken within 72 hours after unprotected sex and the sooner you take it the better it works,Supported by label,dosage_and_administration,real,https://shop.planbonestep.com
+Plan B One-Step,Plan B can cause an abortion,Contradicted by label,do_not_use|warnings,real,https://www.politifact.com/factchecks/2022/jun/30/instagram-posts/plan-b-emergency-contraceptive-it-doesnt-cause-abo/
+Adderall,Adderall is not addictive,Contradicted by label,boxed_warning|warnings,real,https://www.wondermind.com/?p=2077
+Zyrtec,Zyrtec begins to work at hour 1 on the first day you take it,Not enough label evidence,,real,https://www.zyrtec.com/faq
+Zyrtec,Zyrtec works twice as hard when you take it again the next day,Not enough label evidence,,real,https://www.zyrtec.com/products/zyrtec-tablets
+Zyrtec,Zyrtec starts to work 2 hours faster than Claritin,Not enough label evidence,,real,https://www.zyrtec.com/products/zyrtec-chewables
+Claritin,Claritin provides relief of symptoms that can be triggered by over 200 different allergens,Not enough label evidence,,real,https://www.claritin.com/products/claritin/tablets-24hour
+Claritin,Claritin is the number one physician recommended non-drowsy oral allergy brand,Not enough label evidence,,real,https://www.claritin.com/products/claritin/tablets-24hour
+Tylenol Extra Strength,Tylenol is the number one doctor recommended brand of pain relief and fever reduction,Not enough label evidence,,real,https://www.tylenol.com/product-finder
+Tylenol Extra Strength,Taking Tylenol during pregnancy can cause autism,Not enough label evidence,,real,https://www.axios.com/2025/09/22/trump-autism-tylenol-connection-leucovorin
+Tylenol Extra Strength,Pregnant women should not take Tylenol because there is no downside to avoiding it,Not enough label evidence,,real,https://politifact.com/factchecks/2025/sep/23/donald-trump/president-donald-trump-said-theres-no-downside-to/
+Tylenol Extra Strength,Acetaminophen is safe to take during pregnancy,Not enough label evidence,,real,https://politifact.com/factchecks/2025/sep/23/donald-trump/president-donald-trump-said-theres-no-downside-to/
+Depo-Testosterone,Testosterone therapy improves mood and restores vitality,Not enough label evidence,,real,https://kffhealthnews.org/news/article/telehealth-male-menopause-testosterone-replacement-risks/
+Ozempic,Ozempic causes thyroid cancer,Not enough label evidence,,real,https://mdedge.com/content/tiktoks-fave-weight-loss-drugs-link-thyroid-cancer
+Plan B One-Step,Plan B causes infertility,Not enough label evidence,,real,https://rescripted.com/posts/can-plan-b-cause-infertility
+Benadryl,Taking high doses of Benadryl makes you hallucinate,Not enough label evidence,,real,https://www.nbcnews.com/health/health-news/fda-issues-warning-benadryl-challenge-rumored-viral-trend-n1240986

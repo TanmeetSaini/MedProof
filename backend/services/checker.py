@@ -1,6 +1,6 @@
 import json
 
-MIN_SIMILARITY = 0.7
+MIN_SIMILARITY = 0.65
 SUPPORTED = "Supported by label"
 CONTRADICTED = "Contradicted by label"
 NOT_ENOUGH = "Not enough label evidence"
@@ -29,12 +29,16 @@ def build_prompt(claim, chunks):
     prompt = prompt + "- " + SUPPORTED + ": the label text says the claim is true\n"
     prompt = prompt + "- " + CONTRADICTED + ": the label text says the claim is false\n"
     prompt = prompt + "- " + NOT_ENOUGH + ": the label text does not clearly settle it\n\n"
-    prompt = prompt + "Copy the quote word for word from one chunk. Do not change any words.\n"
+    prompt = prompt + "Copy one short quote word for word from one chunk.\n"
+    prompt = prompt + "Do not skip words, do not join sentences with '...', and do not change any characters.\n"
     prompt = prompt + "Reply with only JSON in this format:\n"
     prompt = prompt + '{"verdict": "...", "chunk_id": 123, "quote": "...", "explanation": "..."}'
     return prompt
 
 def clean_text(text):
+    text = text.replace("\u2010", "-")
+    text = text.replace("\u2011", "-")
+    text = text.replace("\u2013", "-")
     words = text.split()
     return " ".join(words)
 

@@ -79,3 +79,23 @@ Synthroid,Synthroid is the oldest thyroid medicine,Not enough label evidence,,tu
 ELIQUIS,Eliquis is cheaper than warfarin,Not enough label evidence,,test
 Depo-Testosterone,Depo-Testosterone improves your golf swing,Not enough label evidence,,tune
 Plan B One-Step,Plan B costs about 50 dollars,Not enough label evidence,,test
+Aleve,Aleve can raise your risk of heart attack or stroke if you take more than directed,Supported by label,when_using|warnings,test
+Mucinex,Mucinex helps loosen mucus to make coughs more productive,Supported by label,indications_and_usage,test
+Paxlovid,Paxlovid should be started within 5 days of COVID symptoms,Supported by label,dosage_and_administration,test
+Humira,Humira users are at higher risk of serious infections,Supported by label,boxed_warning,test
+Cialis,Cialis also treats symptoms of an enlarged prostate (BPH),Supported by label,indications_and_usage,test
+Vyvanse,Vyvanse is approved for binge eating disorder in adults,Supported by label,indications_and_usage,test
+SINGULAIR,Singulair has been linked to serious mood changes like depression and suicidal thoughts,Supported by label,boxed_warning,test
+Lexapro,Lexapro treats anxiety in kids as young as 7,Supported by label,indications_and_usage,test
+Mucinex,Mucinex is great for kids of all ages,Contradicted by label,do_not_use|dosage_and_administration|warnings,test
+Zyrtec,You can take 2 Zyrtec tablets a day for stronger relief,Contradicted by label,dosage_and_administration,test
+Aleve,Take up to 6 Aleve caplets a day for tough pain,Contradicted by label,dosage_and_administration,test
+Cialis,Cialis is totally safe with nitrate heart medicines,Contradicted by label,contraindications,test
+Lexapro,Lexapro can be started right after stopping an MAOI,Contradicted by label,contraindications,test
+SEROQUEL,Seroquel is approved to treat dementia-related psychosis in elderly patients,Contradicted by label,boxed_warning,test
+Paxlovid,Paxlovid has no serious drug interactions,Contradicted by label,boxed_warning,test
+Crestor,Crestor is the number one statin doctors recommend,Not enough label evidence,,test
+Humira,Humira is the best-selling drug in the world,Not enough label evidence,,test
+Jardiance,Jardiance comes in a mint flavor,Not enough label evidence,,test
+Lasix,Lasix was discovered in Germany,Not enough label evidence,,test
+VALTREX,Valtrex is cheaper than generic acyclovir,Not enough label evidence,,test

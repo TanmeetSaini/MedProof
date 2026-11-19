@@ -109,3 +109,15 @@ button:disabled {
 .drug-option:hover {
   background: #333333;
 }
+
+.quote {
+  border-left: 4px solid gray;
+  background: black;
+  padding: 10px 16px;
+  margin: 12px 0;
+}
+
+.source {
+  color: lightgray;
+  font-size: 14px;
+}

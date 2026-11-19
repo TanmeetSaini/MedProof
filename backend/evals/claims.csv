@@ -99,16 +99,16 @@ Humira,Humira is the best-selling drug in the world,Not enough label evidence,,t
 Jardiance,Jardiance comes in a mint flavor,Not enough label evidence,,test,
 Lasix,Lasix was discovered in Germany,Not enough label evidence,,test,
 VALTREX,Valtrex is cheaper than generic acyclovir,Not enough label evidence,,test,
-Aleve,Each Aleve pill has the strength to last 12 hours,Supported by label,dosage_and_administration,real,https://www.aleve.com/frequently-asked-questions-faq
+Aleve,Each Aleve pill has the strength to last 12 hours,Supported by label,dosage_and_administration,real,https://www.aleve.com/the-aleve-difference
 WEGOVY,"Wegovy has been shown to help lower the risk of another major cardiovascular event such as heart attack, stroke, or death",Supported by label,indications_and_usage,real,https://heart.wegovy.com/
-WEGOVY,Wegovy can help adults with obesity lose weight and keep the weight off,Supported by label,indications_and_usage,real,https://heart.wegovy.com/
-Mucinex,Mucinex gives 12 hour chest congestion relief,Supported by label,dosage_and_administration,real,https://shop.lowesfoods.com/products/mucinex-12-hr-chest-congestion-relief-guaifenesin-1200-mg-tablets-14-count/52728
+WEGOVY,Wegovy can help adults with obesity lose weight and keep the weight off,Supported by label,indications_and_usage,real,https://www.wegovy.com/
+Mucinex,Mucinex gives 12 hour chest congestion relief,Supported by label,dosage_and_administration,real,https://www.healthwords.ai/shop/products/mucinex-maximum-strength-expectorant-extended-release-12-hour-bi-layer-tablets-1200-mg-14-count
 Cialis,You can take Cialis anytime and have up to 36 hours to respond to your partner,Supported by label,dosage_and_administration|clinical_studies,real,https://www.bloomberg.com/news/articles/2003-10-26/is-viagra-vulnerable
-Tamiflu,Tamiflu can cause hallucinations in children,Supported by label,warnings_and_cautions|adverse_reactions,real,https://www.wxyz.com/news/parents-warn-their-children-are-having-hallucinations-threatening-suicide-while-taking-tamiflu
-SINGULAIR,Singulair has been linked to suicidal thoughts and depression in children,Supported by label,boxed_warning|warnings_and_cautions,real,https://www.thenewdaily.com.au/life/health/2016/09/05/asthma-depression-children
+Tamiflu,Tamiflu can cause hallucinations in children,Not enough label evidence,,real,https://www.wxyz.com/news/parents-warn-their-children-are-having-hallucinations-threatening-suicide-while-taking-tamiflu
+SINGULAIR,Singulair has been linked to suicidal thoughts and depression in children,Supported by label,boxed_warning|warnings_and_cautions,real,https://news.yahoo.com/common-allergy-asthma-medication-cause-172239359.html
 Lipitor,Lipitor has been linked to memory loss and confusion,Supported by label,adverse_reactions,real,https://www.cbsnews.com/texas/news/fda-adds-new-safety-information-to-statin-drugs
 Paxlovid,Paxlovid can leave a bitter metallic taste in your mouth,Supported by label,adverse_reactions,real,https://www.phillyvoice.com/paxlovid-mouth-metal-aftertaste-remedies-covid-19/
-Plan B One-Step,Plan B helps prevent pregnancy when taken within 72 hours after unprotected sex and the sooner you take it the better it works,Supported by label,dosage_and_administration,real,https://shop.planbonestep.com
+Plan B One-Step,Plan B helps prevent pregnancy when taken within 72 hours after unprotected sex and the sooner you take it the better it works,Supported by label,dosage_and_administration,real,https://www.planbonestep.com/
 Plan B One-Step,Plan B can cause an abortion,Contradicted by label,do_not_use|warnings,real,https://www.politifact.com/factchecks/2022/jun/30/instagram-posts/plan-b-emergency-contraceptive-it-doesnt-cause-abo/
 Adderall,Adderall is not addictive,Contradicted by label,boxed_warning|warnings,real,https://www.wondermind.com/?p=2077
 Zyrtec,Zyrtec begins to work at hour 1 on the first day you take it,Not enough label evidence,,real,https://www.zyrtec.com/faq
@@ -117,10 +117,35 @@ Zyrtec,Zyrtec starts to work 2 hours faster than Claritin,Not enough label evide
 Claritin,Claritin provides relief of symptoms that can be triggered by over 200 different allergens,Not enough label evidence,,real,https://www.claritin.com/products/claritin/tablets-24hour
 Claritin,Claritin is the number one physician recommended non-drowsy oral allergy brand,Not enough label evidence,,real,https://www.claritin.com/products/claritin/tablets-24hour
 Tylenol Extra Strength,Tylenol is the number one doctor recommended brand of pain relief and fever reduction,Not enough label evidence,,real,https://www.tylenol.com/product-finder
-Tylenol Extra Strength,Taking Tylenol during pregnancy can cause autism,Not enough label evidence,,real,https://www.axios.com/2025/09/22/trump-autism-tylenol-connection-leucovorin
+Tylenol Extra Strength,Taking Tylenol during pregnancy can cause autism,Not enough label evidence,,real,https://politifact.com/factchecks/2025/sep/23/donald-trump/president-donald-trump-said-theres-no-downside-to/
 Tylenol Extra Strength,Pregnant women should not take Tylenol because there is no downside to avoiding it,Not enough label evidence,,real,https://politifact.com/factchecks/2025/sep/23/donald-trump/president-donald-trump-said-theres-no-downside-to/
 Tylenol Extra Strength,Acetaminophen is safe to take during pregnancy,Not enough label evidence,,real,https://politifact.com/factchecks/2025/sep/23/donald-trump/president-donald-trump-said-theres-no-downside-to/
 Depo-Testosterone,Testosterone therapy improves mood and restores vitality,Not enough label evidence,,real,https://kffhealthnews.org/news/article/telehealth-male-menopause-testosterone-replacement-risks/
 Ozempic,Ozempic causes thyroid cancer,Not enough label evidence,,real,https://mdedge.com/content/tiktoks-fave-weight-loss-drugs-link-thyroid-cancer
 Plan B One-Step,Plan B causes infertility,Not enough label evidence,,real,https://rescripted.com/posts/can-plan-b-cause-infertility
 Benadryl,Taking high doses of Benadryl makes you hallucinate,Not enough label evidence,,real,https://www.nbcnews.com/health/health-news/fda-issues-warning-benadryl-challenge-rumored-viral-trend-n1240986
+ELIQUIS,Eliquis had less major bleeding than Lovenox followed by warfarin,Supported by label,adverse_reactions|clinical_studies,real2,https://eliquis.bmscustomerconnect.com/vte/consider-eliquis
+Zepbound,Zepbound is approved to treat moderate to severe obstructive sleep apnea in adults with obesity,Supported by label,indications_and_usage|clinical_studies,real2,https://www.fox5ny.com/news/fda-approves-zepbound-obstructive-sleep-apnea
+Jardiance,Jardiance reduces the risk of cardiovascular death in adults with type 2 diabetes and heart disease,Supported by label,indications_and_usage|dosage_and_administration|clinical_studies,real2,https://www.pharmacytimes.com/view/jardiance-reduces-cardiovascular-death-in-type-2-diabetes
+Lyrica,Lyrica is approved to treat fibromyalgia,Supported by label,indications_and_usage|clinical_studies,real2,https://www.foxnews.com/story/first-treatment-approved-for-fibromyalgia
+Imodium A-D,Taking more Imodium than recommended can cause serious heart problems,Supported by label,warnings,real2,https://www.healio.com/news/cardiology/20160708/fda-warns-high-doses-of-loperamide-may-cause-serious-cardiac-adverse-events
+Vyvanse,Vyvanse is approved to treat moderate to severe binge eating disorder in adults,Supported by label,indications_and_usage|clinical_studies,real2,https://www.pharmacytimes.com/view/vyvanse-now-indicated-for-the-treatment-of-binge-eating-disorder
+Crestor,Statins like Crestor can raise your blood sugar and your risk of diabetes,Supported by label,adverse_reactions|warnings_and_cautions,real2,https://www.cbsnews.com/texas/news/fda-adds-new-safety-information-to-statin-drugs
+Plavix,Patients should avoid using Prilosec with Plavix,Supported by label,drug_interactions|warnings_and_cautions,real2,https://www.news-medical.net/news/20091119/FDA-Plavix-Prilosec-combination-may-reduce-anti-clotting-effect.aspx
+Humira,Humira can cause serious infections including tuberculosis,Supported by label,boxed_warning|warnings_and_cautions|adverse_reactions,real2,https://www.health.harvard.edu/blog/harvard-health-adwatch-an-arthritis-ad-in-4-parts-2020042919703
+Advil,Painkillers like ibuprofen can increase the risk of heart attack or stroke,Supported by label,warnings,real2,https://www.healthday.com/health-news/cardiovascular-diseases/fda-strengthens-heart-attack-stroke-warning-for-popular-painkillers-701222.html
+WELLBUTRIN XL,Wellbutrin can cause weight loss,Supported by label,adverse_reactions,real2,https://nowpatient.com/blog/does-wellbutrin-cause-weight-loss
+SEROQUEL,Seroquel has sedative effects that can make you sleepy,Supported by label,adverse_reactions|warnings_and_cautions,real2,https://www.theconversation.com/explainer-what-is-seroquel-and-should-you-take-it-for-insomnia-42893
+Synthroid,Thyroid medication like Synthroid can help you lose weight,Contradicted by label,boxed_warning,real2,https://welltech.com/content/how-long-after-starting-thyroid-medication-will-i-lose-weight
+Ambien,Ambien is not habit forming,Contradicted by label,dosage_and_administration|warnings_and_cautions,real2,https://www.mountainside.com/blog/addiction/is-ambien-addictive-the-surprising-answer/
+Viagra,Viagra gives you an erection without any sexual stimulation,Contradicted by label,mechanism_of_action,real2,https://www.pharmica.co.uk/myths-about-viagra
+SEROQUEL,Seroquel can be used to treat elderly patients with dementia,Contradicted by label,boxed_warning|warnings_and_cautions,real2,https://www.claimsjournal.com/news/national/2010/04/27/109331.htm
+Xanax,It is safe to have a glass or two of wine while taking Xanax,Contradicted by label,warnings_and_cautions|boxed_warning,real2,https://www.singlecare.com/blog/?p=5079
+Benadryl,Giving children Benadryl can help them sleep on long flights,Contradicted by label,do_not_use,real2,https://abcnews.go.com/blogs/lifestyle/2012/05/benadryl-baby-should-you-give-allergy-drugs-to-calm-kids-before-flying
+VALTREX,Valtrex cures herpes,Not enough label evidence,,real2,https://www.singlecare.com/blog/?p=10283
+Excedrin Migraine,For some people Excedrin Migraine starts relieving migraine pain in 30 minutes,Not enough label evidence,,real2,https://www.harvestmarket.com/shop/health_and_personal_care/medicine_cabinet/pain_relief_and_fever/migraine/excedrin_migraine_pain_reliever_pain_reliever_aid_100_ea/p/51509
+FLONASE ALLERGY RELIEF,"Flonase helps block 6 key allergic substances, not just 1",Not enough label evidence,,real2,https://flonase.com/allergies/flonase-vs-claritin
+Allegra Allergy,Allegra starts working in one hour,Not enough label evidence,,real2,https://wellbefore.com/products/allegra-allergy
+Ambien,Ambien is much less likely to be habit forming than other sleep medicines,Not enough label evidence,,real2,https://www.beaconhealthsystem.org/library/faqs/ambien-is-dependence-a-concern
+SEROQUEL,Low dose Seroquel is a good treatment for insomnia,Not enough label evidence,,real2,https://www.theconversation.com/explainer-what-is-seroquel-and-should-you-take-it-for-insomnia-42893
+Prilosec,Prilosec OTC gives you 24 hours of zero heartburn,Not enough label evidence,,real2,https://prilosecotc.com/en-us/products/prilosec-otc

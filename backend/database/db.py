@@ -12,11 +12,14 @@ def search_drugs(dbCursor, name):
         SELECT drug_id, brand_name, generic_name
         FROM drugs
         WHERE brand_name ILIKE %s OR generic_name ILIKE %s
-        ORDER BY brand_name ASC
+        ORDER BY
+            CASE WHEN brand_name ILIKE %s THEN 0 ELSE 1 END,
+            brand_name ASC
         LIMIT 10
     """
     pattern = "%" + name + "%"
-    dbCursor.execute(sql, (pattern, pattern))
+    starts_with = name + "%"
+    dbCursor.execute(sql, (pattern, pattern, starts_with))
     rows = dbCursor.fetchall()
     return rows
 

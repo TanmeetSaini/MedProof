@@ -1,12 +1,111 @@
+/* Dark theme: black and white */
+
 body {
   font-family: Arial, sans-serif;
   margin: 0;
-  background: #f7f7f7;
-  color: #222;
+  background: black;
+  color: white;
 }
 
 .container {
   max-width: 700px;
-  margin: 80px auto;
+  margin: 60px auto;
   padding: 0 20px;
+}
+
+h1 {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: lightgray;
+  margin-top: 0;
+}
+
+.panel {
+  background: #222222;
+  border: 1px solid gray;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+  border: 1px solid gray;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+button {
+  background: white;
+  color: black;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: lightgray;
+}
+
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 3px solid deepskyblue;
+}
+
+button:disabled {
+  background: gray;
+  color: lightgray;
+  cursor: default;
+}
+
+.supported {
+  color: limegreen;
+}
+
+.contradicted {
+  color: tomato;
+}
+
+.not-enough {
+  color: gold;
+}
+
+.error {
+  color: tomato;
+}
+
+.drug-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: black;
+  color: white;
+  border: 1px solid gray;
+  margin-bottom: 6px;
+  font-weight: normal;
+}
+
+.drug-option:hover {
+  background: #333333;
 }

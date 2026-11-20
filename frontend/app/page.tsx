@@ -66,8 +66,9 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ drug_id: selectedDrug.drug_id, claim: claim }),
       });
-
-      if (!response.ok) {
+      if (response.status === 429) {
+        setError("MedProof is busy right now. Try again in a minute.");
+      } else if (!response.ok) {
         setError("Something went wrong. Try again in a minute.");
       } else {
         const data = await response.json();
@@ -89,6 +90,7 @@ export default function Home() {
         Check drug marketing claims against the official FDA label, with the
         exact quote as proof.
       </p>
+      <a href="/stats">View stats</a>
       <div className="panel">
         <label htmlFor="drug-search">Drug</label>
         <input

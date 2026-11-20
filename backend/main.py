@@ -1,11 +1,12 @@
 import time
 from functools import lru_cache
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel
-from database.db import get_connection, insert_claim_check, search_chunks, search_drugs
+from database.db import get_connection, get_response_times, get_top_drugs, get_verdict_counts, insert_claim_check, search_chunks, search_drugs
 from providers.embeddings import EmbeddingProvider, FastEmbedProvider
 from providers.llm import GroqProvider, LLMProvider
 from services.checker import check_claim
+from groq import RateLimitError
 
 app = FastAPI(title="MedProof API")
 
@@ -49,7 +50,11 @@ def check(
     start = time.perf_counter()
     embedding = embedder.embed(request.claim)
     chunks = search_chunks(conn.cursor(), request.drug_id, embedding)
-    result = check_claim(request.claim, chunks, llm)
+    # groq free tier has a limit
+    try:
+        result = check_claim(request.claim, chunks, llm)
+    except RateLimitError:
+        raise HTTPException(status_code=429, detail="Busy, try again in a minute.")
     response_time_ms = int((time.perf_counter() - start) * 1000)
 
     insert_claim_check(
@@ -66,4 +71,29 @@ def check(
 
     result["claim"] = request.claim
     result["response_time_ms"] = response_time_ms
+    result["section"] = None
+    for chunk in chunks:
+        if chunk[0] == result.get("chunk_id"):
+            result["section"] = chunk[1]
     return result
+
+@app.get("/api/stats")
+def stats(conn=Depends(get_db)):
+    cursor = conn.cursor()
+    verdicts = []
+    for row in get_verdict_counts(cursor):
+        verdicts.append({"verdict": row[0], "count": row[1]})
+
+    top_drugs = []
+    for row in get_top_drugs(cursor):
+        top_drugs.append({"brand_name": row[0], "count": row[1]})
+
+    times = get_response_times(cursor)
+    return {
+        "total_checks": times[0],
+        "avg_ms": times[1],
+        "p50_ms": times[2],
+        "p95_ms": times[3],
+        "verdicts": verdicts,
+        "top_drugs": top_drugs,
+    }

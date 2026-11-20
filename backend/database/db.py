@@ -83,3 +83,40 @@ def insert_claim_check(dbCursor, drug_id, claim_text, verdict, chunk_id, quote, 
     dbCursor.execute(sql, (drug_id, claim_text, verdict, chunk_id, quote, explanation, response_time_ms))
     row = dbCursor.fetchone()
     return row[0]
+
+def get_verdict_counts(dbCursor):
+    sql = """
+        SELECT verdict, COUNT(*) AS num_checks
+        FROM claim_checks
+        GROUP BY verdict
+        ORDER BY num_checks DESC
+    """
+    dbCursor.execute(sql)
+    rows = dbCursor.fetchall()
+    return rows
+
+def get_response_times(dbCursor):
+    sql = """
+        SELECT COUNT(*),
+               ROUND(AVG(response_time_ms))::int,
+               ROUND(percentile_cont(0.5) WITHIN GROUP (ORDER BY response_time_ms)::numeric)::int,
+               ROUND(percentile_cont(0.95) WITHIN GROUP (ORDER BY response_time_ms)::numeric)::int
+        FROM claim_checks
+    """
+    dbCursor.execute(sql)
+    row = dbCursor.fetchone()
+    return row
+
+def get_top_drugs(dbCursor, limit=5):
+    sql = """
+        SELECT drugs.brand_name, COUNT(*) AS num_checks
+        FROM claim_checks
+        INNER JOIN drugs
+        ON claim_checks.drug_id = drugs.drug_id
+        GROUP BY drugs.brand_name
+        ORDER BY num_checks DESC, drugs.brand_name ASC
+        LIMIT %s
+    """
+    dbCursor.execute(sql, (limit,))
+    rows = dbCursor.fetchall()
+    return rows

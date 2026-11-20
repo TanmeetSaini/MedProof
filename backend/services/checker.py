@@ -62,7 +62,7 @@ def check_claim(claim, chunks, llm):
         return not_enough_result("The model gave an unknown verdict.")
     
     if verdict == NOT_ENOUGH:
-        return result
+        return not_enough_result(result.get("explanation", ""))
 
     cited_text = None
     for chunk in chunks:

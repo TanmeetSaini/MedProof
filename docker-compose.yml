@@ -1,0 +1,34 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: medproof
+      POSTGRES_PASSWORD: medproof
+      POSTGRES_DB: medproof
+    ports:
+      - "5433:5432"
+    volumes:
+      # creates the tables the first time the database starts
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      # keeps the data when the container stops
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medproof -d medproof"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      # use the local database instead of Neon
+      DATABASE_URL: postgresql://medproof:medproof@db:5432/medproof
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

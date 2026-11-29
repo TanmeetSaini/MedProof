@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+
+# copy the uv program from its official image
+COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /uvx /bin/
+WORKDIR /app
+ENV UV_NO_DEV=1
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked
+COPY . .
+EXPOSE 8000
+CMD ["uv", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

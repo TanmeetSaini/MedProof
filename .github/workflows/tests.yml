@@ -11,6 +11,24 @@ jobs:
       run:
         working-directory: backend
 
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: medproof
+          POSTGRES_PASSWORD: medproof
+          POSTGRES_DB: medproof
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      TEST_DATABASE_URL: postgresql://medproof:medproof@localhost:5432/medproof
+
     steps:
       - name: Get the code
         uses: actions/checkout@v7
@@ -24,5 +42,7 @@ jobs:
         run: uv python install
       - name: Install packages
         run: uv sync --locked
+      - name: Create tables
+        run: psql "$TEST_DATABASE_URL" -f database/schema.sql
       - name: Run tests
         run: uv run pytest

@@ -120,3 +120,26 @@ def get_top_drugs(dbCursor, limit=5):
     dbCursor.execute(sql, (limit,))
     rows = dbCursor.fetchall()
     return rows
+
+def search_labels(dbCursor, text, limit=20):
+    sql = """
+        SELECT brand_name, section_name, snippet
+        FROM (
+            SELECT DISTINCT ON (drugs.drug_id)
+                   drugs.brand_name,
+                   label_sections.section_name,
+                   ts_headline('english', chunks.chunk_text, query, 'StartSel=@@, StopSel=@@') AS snippet,
+                   ts_rank(chunks.search_text, query) AS rank
+            FROM chunks
+            INNER JOIN label_sections ON chunks.section_id = label_sections.section_id
+            INNER JOIN drugs ON label_sections.drug_id = drugs.drug_id,
+                 websearch_to_tsquery('english', %s) AS query
+            WHERE chunks.search_text @@ query
+            ORDER BY drugs.drug_id, rank DESC
+        ) AS best
+        ORDER BY rank DESC
+        LIMIT %s
+    """
+    dbCursor.execute(sql, (text, limit))
+    rows = dbCursor.fetchall()
+    return rows

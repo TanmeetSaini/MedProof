@@ -44,3 +44,8 @@ CREATE TABLE claim_checks (
 );
 
 CREATE INDEX chunks_section_id_idx ON chunks (section_id);
+
+ALTER TABLE chunks ADD COLUMN search_text tsvector
+    GENERATED ALWAYS AS (to_tsvector('english', chunk_text)) STORED;
+
+CREATE INDEX chunks_search_idx ON chunks USING GIN (search_text);

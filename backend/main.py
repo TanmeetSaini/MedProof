@@ -2,7 +2,7 @@ import time
 from functools import lru_cache
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel
-from database.db import get_connection, get_response_times, get_top_drugs, get_verdict_counts, insert_claim_check, search_chunks, search_drugs
+from database.db import get_connection, get_response_times, get_top_drugs, get_verdict_counts, insert_claim_check, search_chunks, search_drugs, search_labels
 from providers.embeddings import EmbeddingProvider, FastEmbedProvider
 from providers.llm import GroqProvider, LLMProvider
 from services.checker import check_claim
@@ -97,3 +97,14 @@ def stats(conn=Depends(get_db)):
         "verdicts": verdicts,
         "top_drugs": top_drugs,
     }
+
+@app.get("/api/search")
+def search(text: str, conn=Depends(get_db)):
+    if text.strip() == "":
+        return []
+    
+    rows = search_labels(conn.cursor(), text)
+    results = []
+    for row in rows:
+        results.append({"brand_name": row[0], "section_name": row[1], "snippet": row[2]})
+    return results

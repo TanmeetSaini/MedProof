@@ -42,3 +42,5 @@ CREATE TABLE claim_checks (
     FOREIGN KEY (chunk_id) REFERENCES chunks (chunk_id) ON DELETE SET NULL,
     CHECK (verdict IN ('Supported by label', 'Contradicted by label', 'Not enough label evidence'))
 );
+
+CREATE INDEX chunks_section_id_idx ON chunks (section_id);

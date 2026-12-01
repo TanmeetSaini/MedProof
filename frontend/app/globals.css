@@ -125,3 +125,8 @@ button:disabled {
 a {
   color: deepskyblue;
 }
+
+mark {
+  background: gold;
+  color: black;
+}

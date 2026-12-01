@@ -90,7 +90,7 @@ export default function Home() {
         Check drug marketing claims against the official FDA label, with the
         exact quote as proof.
       </p>
-      <a href="/stats">View stats</a>
+      <a href="/search">Search labels</a>
       <div className="panel">
         <label htmlFor="drug-search">Drug</label>
         <input

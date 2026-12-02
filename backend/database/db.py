@@ -23,6 +23,18 @@ def search_drugs(dbCursor, name):
     rows = dbCursor.fetchall()
     return rows
 
+def get_drug_names(dbCursor):
+    sql = """
+        SELECT brand_name
+        FROM drugs
+    """
+    dbCursor.execute(sql)
+    rows = dbCursor.fetchall()
+    names = []
+    for row in rows:
+        names.append(row[0])
+    return names
+
 def delete_drug(dbCursor, set_id):
     sql = """
         DELETE FROM drugs

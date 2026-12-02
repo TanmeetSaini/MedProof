@@ -1,5 +1,5 @@
 import time
-from database.db import get_connection
+from database.db import get_connection, get_drug_names
 from providers.embeddings import FastEmbedProvider
 from providers.fda import DrugNotFoundError, FDAClient, FDADataError
 from services.loader import load_drug
@@ -19,7 +19,14 @@ conn = get_connection()
 fda = FDAClient()
 embedder = FastEmbedProvider()
 
+loaded_names = set()
+for name in get_drug_names(conn.cursor()):
+    loaded_names.add(name.lower())
+
 for brand_name in read_drug_names():
+    if brand_name.lower() in loaded_names:
+        print(brand_name, "-> already loaded, skipped")
+        continue
     try:
         chunks_saved = load_drug(conn, fda, embedder, brand_name)
         print(brand_name, "->", chunks_saved, "chunks")

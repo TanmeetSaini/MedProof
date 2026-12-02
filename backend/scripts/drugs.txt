@@ -75,3 +75,53 @@ Paxlovid
 Viagra
 Cialis
 Absorica
+
+# more over the counter
+Advil PM
+Tylenol PM
+Midol
+Xyzal
+Zantac 360
+TUMS
+Pepto-Bismol
+MiraLAX
+NICORETTE
+
+# common generics
+Metformin Hydrochloride
+Prednisone
+Amoxicillin
+Hydrochlorothiazide
+Tramadol Hydrochloride
+Trazodone Hydrochloride
+Meloxicam
+Duloxetine
+
+# more heart, diabetes and weight loss
+Zestril
+Diovan
+ENTRESTO
+Zetia
+Victoza
+Saxenda
+Humalog
+
+# more mental health and adhd
+PAXIL
+Celexa
+LAMICTAL
+Klonopin
+Ativan
+Strattera
+
+# pain, breathing and infections
+CELEBREX
+IMITREX
+SYMBICORT
+ADVAIR DISKUS
+Dupixent
+Augmentin
+Zithromax
+Cipro
+Diflucan
+Narcan

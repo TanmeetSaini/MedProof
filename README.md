@@ -54,7 +54,7 @@ The claims were manually labeled, and the held-out claims were written using lab
 - **Frontend:** Next.js, TypeScript
 - **Backend:** Python, FastAPI
 - **Database:** PostgreSQL (Neon), pgvector
-- **AI:** FastEmbed, Groq
+- **AI:** FastEmbed (`bge-small-en-v1.5`), Groq (`gpt-oss-120b`)
 - **Testing:** pytest
 - **Infrastructure:** Docker, GitHub Actions, Vercel
 

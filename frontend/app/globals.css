@@ -1,10 +1,10 @@
-/* Dark theme: black and white */
+/* Dark theme: black, white and gray */
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   margin: 0;
-  background: black;
-  color: white;
+  background: #0a0a0a;
+  color: #e5e5e5;
 }
 
 .container {
@@ -16,17 +16,18 @@ body {
 h1 {
   font-size: 40px;
   margin-bottom: 8px;
+  color: white;
 }
 
 .subtitle {
   font-size: 18px;
-  color: lightgray;
+  color: #8a8a8a;
   margin-top: 0;
 }
 
 .panel {
-  background: #222222;
-  border: 1px solid gray;
+  background: #161616;
+  border: 1px solid #2a2a2a;
   border-radius: 8px;
   padding: 20px;
   margin-top: 20px;
@@ -44,10 +45,10 @@ textarea {
   box-sizing: border-box;
   padding: 10px;
   font-size: 16px;
-  font-family: Arial, sans-serif;
-  background: black;
-  color: white;
-  border: 1px solid gray;
+  font-family: inherit;
+  background: #0a0a0a;
+  color: #e5e5e5;
+  border: 1px solid #2a2a2a;
   border-radius: 6px;
   margin-bottom: 16px;
 }
@@ -64,69 +65,69 @@ button {
 }
 
 button:hover {
-  background: lightgray;
+  background: #d4d4d4;
 }
 
 button:focus,
 input:focus,
 textarea:focus {
-  outline: 3px solid deepskyblue;
+  outline: 2px solid white;
 }
 
 button:disabled {
-  background: gray;
-  color: lightgray;
+  background: #2a2a2a;
+  color: #8a8a8a;
   cursor: default;
 }
 
 .supported {
-  color: limegreen;
+  color: #26a69a;
 }
 
 .contradicted {
-  color: tomato;
+  color: #ef5350;
 }
 
 .not-enough {
-  color: gold;
+  color: #f6c344;
 }
 
 .error {
-  color: tomato;
+  color: #ef5350;
 }
 
 .drug-option {
   display: block;
   width: 100%;
   text-align: left;
-  background: black;
-  color: white;
-  border: 1px solid gray;
+  background: #0a0a0a;
+  color: #e5e5e5;
+  border: 1px solid #2a2a2a;
   margin-bottom: 6px;
   font-weight: normal;
 }
 
 .drug-option:hover {
-  background: #333333;
+  background: #2a2a2a;
 }
 
 .quote {
-  border-left: 4px solid gray;
-  background: black;
+  border-left: 4px solid #8a8a8a;
+  background: #0a0a0a;
   padding: 10px 16px;
   margin: 12px 0;
 }
 
 .source {
-  color: lightgray;
+  color: #8a8a8a;
   font-size: 14px;
 }
 
 a {
-  color: deepskyblue;
+  color: white;
 }
 
 mark {
-  background: gold;
+  background: #f6c344;
   color: black;
 }

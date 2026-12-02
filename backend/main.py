@@ -7,7 +7,7 @@ from providers.embeddings import EmbeddingProvider, FastEmbedProvider
 from providers.llm import GroqProvider, LLMProvider
 from services.checker import check_claim
 from services.search import combine_results
-from groq import RateLimitError
+from groq import APIError, RateLimitError
 
 app = FastAPI(title="MedProof API")
 
@@ -48,14 +48,24 @@ def check(
     embedder: EmbeddingProvider = Depends(get_embedder),
     conn=Depends(get_db),
 ):
+    claim = request.claim.strip()
+    if claim == "":
+        raise HTTPException(status_code=400, detail="Please enter a claim.")
+    if len(claim) > 500:
+        raise HTTPException(status_code=400, detail="Claim must be 500 characters or less.")
+
     start = time.perf_counter()
     embedding = embedder.embed(request.claim)
     chunks = search_chunks(conn.cursor(), request.drug_id, embedding)
+    if len(chunks) == 0:
+        raise HTTPException(status_code=404, detail="No label found for this drug.")
     # groq free tier has a limit
     try:
         result = check_claim(request.claim, chunks, llm)
     except RateLimitError:
         raise HTTPException(status_code=429, detail="Busy, try again in a minute.")
+    except APIError:
+        raise HTTPException(status_code=503, detail="Checker is down, try again later.")
     response_time_ms = int((time.perf_counter() - start) * 1000)
 
     insert_claim_check(

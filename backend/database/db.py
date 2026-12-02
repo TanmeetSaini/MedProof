@@ -106,3 +106,26 @@ def search_labels(dbCursor, text, limit=20):
     dbCursor.execute(sql, (text, limit))
     rows = dbCursor.fetchall()
     return rows
+
+def search_labels_by_meaning(dbCursor, embedding, min_similarity=0.68, limit=20):
+    sql = """
+        SELECT brand_name, section_name, chunk_text
+        FROM (
+            SELECT DISTINCT ON (drugs.drug_id)
+                   drugs.brand_name,
+                   label_sections.section_name,
+                   chunks.chunk_text,
+                   1 - (chunks.embedding <=> %s::vector) AS similarity
+            FROM chunks
+            INNER JOIN label_sections ON chunks.section_id = label_sections.section_id
+            INNER JOIN drugs ON label_sections.drug_id = drugs.drug_id
+            WHERE length(chunks.chunk_text) >= 50
+            ORDER BY drugs.drug_id, chunks.embedding <=> %s::vector
+        ) AS best
+        WHERE similarity >= %s
+        ORDER BY similarity DESC
+        LIMIT %s
+    """
+    dbCursor.execute(sql, (embedding, embedding, min_similarity, limit))
+    rows = dbCursor.fetchall()
+    return rows

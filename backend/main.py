@@ -2,10 +2,11 @@ import time
 from functools import lru_cache
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel
-from database.db import get_connection, insert_claim_check, search_chunks, search_drugs, search_labels
+from database.db import get_connection, insert_claim_check, search_chunks, search_drugs, search_labels, search_labels_by_meaning
 from providers.embeddings import EmbeddingProvider, FastEmbedProvider
 from providers.llm import GroqProvider, LLMProvider
 from services.checker import check_claim
+from services.search import combine_results
 from groq import RateLimitError
 
 app = FastAPI(title="MedProof API")
@@ -78,12 +79,11 @@ def check(
     return result
 
 @app.get("/api/search")
-def search(text: str, conn=Depends(get_db)):
+def search(text: str, embedder: EmbeddingProvider = Depends(get_embedder), conn=Depends(get_db)):
     if text.strip() == "":
         return []
-    
-    rows = search_labels(conn.cursor(), text)
-    results = []
-    for row in rows:
-        results.append({"brand_name": row[0], "section_name": row[1], "snippet": row[2]})
-    return results
+
+    keyword_rows = search_labels(conn.cursor(), text)
+    embedding = embedder.embed(text)
+    meaning_rows = search_labels_by_meaning(conn.cursor(), embedding)
+    return combine_results(keyword_rows, meaning_rows)
